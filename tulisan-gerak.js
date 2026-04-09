@@ -43,7 +43,7 @@ document.getElementById("form-login").addEventListener("submit", function (e) {
   if (user && user.password === pass) {
     localStorage.setItem("currentUser", email); // set user sekarang
     alert("✅ Login berhasil! Selamat datang, " + user.nama);
-    window.location.href = "dashbord.html";
+    window.location.href = "index.html";
   } else {
     alert("❌ Email atau password salah, atau akun belum terdaftar.");
   }
