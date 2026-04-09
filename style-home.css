@@ -1,0 +1,177 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  color: #fff;
+  background-color: #111;
+  overflow-x: hidden;
+}
+
+/* Video background */
+#video-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  min-width: 100%;
+  min-height: 100%;
+  object-fit: cover;
+  z-index: -1;
+  opacity: 0.2;
+}
+
+/* Judul utama */
+.judul-utama {
+  text-align: center;
+  padding: 100px 20px 60px;
+  color: #fff;
+}
+
+.judul-utama h1 {
+  font-size: 40px;
+  margin-bottom: 10px;
+  text-shadow: 0 0 10px #00c6ff;
+}
+
+.judul-utama p {
+  font-size: 18px;
+  color: #ccc;
+}
+
+/* Bagian kenapa */
+.kenapa-kami {
+  background: #0f0f0f;
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.kenapa-kami h2 {
+  font-size: 32px;
+  margin-bottom: 10px;
+}
+
+.kenapa-kami .highlight {
+  color: #00c6ff;
+}
+
+.kenapa-kami .subjudul {
+  font-size: 16px;
+  color: #ccc;
+  margin-bottom: 40px;
+}
+
+/* Fitur */
+.fitur-container {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 30px;
+}
+
+.fitur-box {
+  background: #1c1c1c;
+  border-radius: 12px;
+  padding: 30px;
+  width: 280px;
+  color: #eee;
+  box-shadow: 0 0 10px rgba(0, 198, 255, 0.2);
+  transition: transform 0.3s ease;
+}
+
+.fitur-box:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0 20px rgba(0, 198, 255, 0.5);
+}
+
+.ikon {
+  background: #fcd34d;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  margin: 0 auto 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ikon i {
+  width: 28px;
+  height: 28px;
+  color: #111;
+}
+
+/* Rangkuman Kehadiran */
+.rangkuman-kehadiran {
+  padding: 60px 20px;
+  background-color: #0f0f0f;
+  color: #fff;
+  text-align: center;
+}
+
+.rangkuman-kehadiran h2 {
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+
+.rangkuman-kehadiran p {
+  font-size: 18px;
+  margin-bottom: 20px;
+}
+
+.filter-container {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.filter-container select {
+  padding: 10px 15px;
+  border-radius: 8px;
+  border: none;
+  font-size: 14px;
+  background-color: #222;
+  color: #fff;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.filter-container select:hover,
+.filter-container select:focus {
+  background-color: #333;
+  outline: none;
+}
+
+.tabel-siswa {
+  width: 90%;
+  max-width: 800px;
+  margin: 0 auto;
+  border-collapse: collapse;
+  background: #1c1c1c;
+  color: #fff;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 0 15px rgba(0,198,255,0.3);
+}
+
+.tabel-siswa th,
+.tabel-siswa td {
+  padding: 12px 15px;
+  border-bottom: 1px solid #333;
+  text-align: left;
+}
+
+.tabel-siswa th {
+  background: #00c6ff;
+  color: #111;
+}
+
+.tabel-siswa tr:hover {
+  background: #222;
+}

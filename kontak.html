@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kontak - My Absen</title>
+    <link rel="stylesheet" href="stye.kontak.css" />
+  </head>
+  <body>
+    <!-- Logo DINAMIS -->
+    <div class="logo">
+      <img
+        id="logoFoto"
+        src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='45' fill='%23042331'/%3E%3Ctext x='50' y='67' text-anchor='middle' font-size='40' fill='white'%3E👤%3C/text%3E%3C/svg%3E"
+        alt="Foto Profil" />
+    </div>
+
+    <!-- Sidebar identik dengan index -->
+    <div class="sidebar">
+      <header>Presensi</header>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="presensi.html">Input Presensi</a></li>
+      </ul>
+      <div class="link">
+        <a href="riwayat.html">Riwayat</a>
+        <a href="profil.html">Profil</a>
+        <a href="about.html">About</a>
+        <a href="kontak.html">Kontak</a>
+      </div>
+    </div>
+
+    <!-- Konten Utama -->
+    <main>
+      <div class="contact-card">
+        <h2>Info Kontak</h2>
+        <p>
+          <strong>Alamat:</strong><br />
+          Jalan Nitikan No. 48<br />
+          Kelurahan: Sorosutan<br />
+          Kecamatan: Umbulharjo<br />
+          Kota: Yogyakarta<br />
+          Provinsi: Daerah Istimewa Yogyakarta
+        </p>
+        <p>
+          <strong>Telepon:</strong><br />
+          <a href="tel:+628112345678">+62 811-2345-678</a>
+        </p>
+        <p>
+          <strong>Email:</strong><br />
+          <a href="mailto:halo@namabisnis.id">myabsen@support.com</a>
+        </p>
+        <div class="hours">
+          <h3>Jam Operasional</h3>
+          <p>Senin — Jumat: 07:00 — 17:00<br />Sabtu: 08:00 — 10:00</p>
+        </div>
+        <div class="map-placeholder">
+          <img
+            src="Gambar/Screenshot 2025-11-05 104353.png"
+            alt="Peta lokasi"
+            onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22200%22%3E%3Crect width=%22400%22 height=%22200%22 fill=%22%23e2e8f0%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 dy=%22.3em%22 fill=%22%234f46e5%22%3EPeta Lokasi%3C/text%3E%3C/svg%3E'" />
+        </div>
+        <ul class="social">
+          <li>
+            <a
+              href="https://www.instagram.com/smkmuhi_yk?igsh=MTV3Y25wYWxkMGZycg=="
+              target="_blank"
+              >Instagram</a
+            >
+          </li>
+          <li>
+            <a href="https://www.facebook.com/share/17eU9ZkgmC/" target="_blank"
+              >Facebook</a
+            >
+          </li>
+          <li>
+            <a href="https://wa.me/6281804535768" target="_blank">WhatsApp</a>
+          </li>
+        </ul>
+      </div>
+    </main>
+
+    <footer>
+      <p>© <span id="year"></span> My Absen — Semua hak dilindungi.</p>
+    </footer>
+
+    <script>
+      // ========== FUNGSI LOGO DINAMIS ==========
+      function getCurrentUserPhoto() {
+        const usersStr = localStorage.getItem("users");
+        const currentIdentifier = localStorage.getItem("currentUser");
+        if (!usersStr || !currentIdentifier) return null;
+        try {
+          const users = JSON.parse(usersStr);
+          const currentUser = users.find(
+            (u) =>
+              u.identifier &&
+              u.identifier.toLowerCase() === currentIdentifier.toLowerCase()
+          );
+          return currentUser ? currentUser.fotoBase64 || null : null;
+        } catch (e) {
+          console.error("Gagal baca users:", e);
+          return null;
+        }
+      }
+
+      function loadLogoPhoto() {
+        const logoImg = document.getElementById("logoFoto");
+        const photoBase64 = getCurrentUserPhoto();
+        if (photoBase64 && photoBase64.startsWith("data:image")) {
+          logoImg.src = photoBase64;
+        } else {
+          logoImg.src =
+            "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='45' fill='%23042331'/%3E%3Ctext x='50' y='67' text-anchor='middle' font-size='40' fill='white'%3E👤%3C/text%3E%3C/svg%3E";
+        }
+      }
+
+      loadLogoPhoto();
+      window.addEventListener("storage", function (e) {
+        if (e.key === "users" || e.key === "currentUser") {
+          loadLogoPhoto();
+        }
+      });
+
+      // Tahun otomatis
+      document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>

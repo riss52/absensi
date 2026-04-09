@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login</title>
+    <link rel="stylesheet" href="style-masuk.css" />
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.9"></script>
+  </head>
+  <body>
+    <div class="text-gerak">
+      Selamat datang di web Absen <span class="typing"></span>
+    </div>
+
+    <div class="kotak-daftar">
+      <h2>Masuk Akun</h2>
+
+      <form id="form-login">
+        <div class="kotak-input">
+          <input
+            type="email"
+            id="login-email"
+            placeholder="Alamat Email"
+            required />
+        </div>
+
+        <div class="kotak-input sandi-bagian">
+          <input
+            type="password"
+            id="login-password"
+            placeholder="Password"
+            required />
+          <i
+            data-lucide="eye"
+            class="lihat-sandi"
+            onclick="tukarSandi('login-password', this)"></i>
+        </div>
+
+        <button type="submit" class="tombol-daftar">Login Sekarang</button>
+
+        <p class="tautan-login">
+          Belum punya akun? <a href="daftar.html">Daftar Sekarang</a>
+        </p>
+      </form>
+    </div>
+
+    <script src="tulisan-gerak.js"></script>
+  </body>
+</html>

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.9"></script>
+    <title>Tentang Kami - Web Absen</title>
+    <link rel="stylesheet" href="style-about.css" />
+  </head>
+  <body>
+    <!-- Logo DINAMIS -->
+    <div class="logo">
+      <img
+        id="logoFoto"
+        src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='45' fill='%23042331'/%3E%3Ctext x='50' y='67' text-anchor='middle' font-size='40' fill='white'%3E👤%3C/text%3E%3C/svg%3E"
+        alt="Foto Profil" />
+    </div>
+
+    <!-- Sidebar (identik dengan index) -->
+    <div class="sidebar">
+      <header>Presensi</header>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="presensi.html">Input Presensi</a></li>
+      </ul>
+      <div class="link">
+        <a href="riwayat.html">Riwayat</a>
+        <a href="profil.html">Profil</a>
+        <a href="about.html">About</a>
+        <a href="kontak.html">Kontak</a>
+      </div>
+    </div>
+
+    <!-- Konten Halaman -->
+    <section>
+      <div class="about">
+        <h1>Tentang My absen</h1>
+        <p>
+          <b>My absen</b> adalah solusi absensi digital modern yang dirancang
+          untuk memudahkan proses pencatatan kehadiran secara cepat, akurat, dan
+          efisien. Kami memahami pentingnya manajemen waktu dalam dunia kerja
+          dan pendidikan, itulah sebabnya kami hadir dengan sistem absensi
+          berbasis web yang dapat diakses kapan saja, di mana saja. <br /><br />
+          Fitur-fitur seperti pencatatan real-time, laporan otomatis, dan
+          integrasi sistem membuat layanan kami menjadi pilihan tepat bagi
+          sekolah, kantor, maupun organisasi lainnya. Kami berkomitmen untuk
+          terus mengembangkan layanan ini agar mendukung transformasi digital
+          Indonesia.
+        </p>
+      </div>
+
+      <h2>Tim Pengembang</h2>
+      <div class="team">
+        <div class="member">
+          <img src="../Gambar/epan.jpg" alt="Anggota 1" />
+          <h3>Evan Rifqi Wahyu Ramadhan</h3>
+          <p>Si kece</p>
+        </div>
+        <div class="member">
+          <img src="../Gambar/haris.jpg" alt="Anggota 2" />
+          <h3>Haris Gigih Prasetya</h3>
+          <p>Si paling ga mau nunjukin muka</p>
+        </div>
+        <div class="member">
+          <img src="../Gambar/imam imut.jpg" alt="Anggota 3" />
+          <h3>Imam Khalifah Islam</h3>
+          <p>Si Paling Imut</p>
+        </div>
+      </div>
+    </section>
+
+    <script>
+      // ========== FUNGSI UNTUK LOGO DINAMIS ==========
+      function getCurrentUserPhoto() {
+        const usersStr = localStorage.getItem("users");
+        const currentIdentifier = localStorage.getItem("currentUser");
+        if (!usersStr || !currentIdentifier) return null;
+        try {
+          const users = JSON.parse(usersStr);
+          const currentUser = users.find(
+            (u) =>
+              u.identifier &&
+              u.identifier.toLowerCase() === currentIdentifier.toLowerCase()
+          );
+          return currentUser ? currentUser.fotoBase64 || null : null;
+        } catch (e) {
+          console.error("Gagal baca users:", e);
+          return null;
+        }
+      }
+
+      function loadLogoPhoto() {
+        const logoImg = document.getElementById("logoFoto");
+        const photoBase64 = getCurrentUserPhoto();
+        if (photoBase64 && photoBase64.startsWith("data:image")) {
+          logoImg.src = photoBase64;
+        } else {
+          logoImg.src =
+            "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='45' fill='%23042331'/%3E%3Ctext x='50' y='67' text-anchor='middle' font-size='40' fill='white'%3E👤%3C/text%3E%3C/svg%3E";
+        }
+      }
+
+      loadLogoPhoto();
+      window.addEventListener("storage", function (e) {
+        if (e.key === "users" || e.key === "currentUser") {
+          loadLogoPhoto();
+        }
+      });
+    </script>
+
+    <!-- File about.js (jika ada untuk typed.js, biarkan tetap dipanggil) -->
+    <script src="about.js"></script>
+  </body>
+</html>

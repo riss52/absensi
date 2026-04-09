@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Buat Akun Baru</title>
+    <link rel="stylesheet" href="style-daftar.css" />
+    <script src="https://unpkg.com/lucide@latest"></script>
+  </head>
+  <body>
+    <div class="kotak-daftar">
+      <h2>Buat Akun Baru</h2>
+
+      <form id="form-daftar">
+        <div class="kotak-input">
+          <input
+            type="text"
+            id="daftar-nama"
+            placeholder="Nama Lengkap"
+            required />
+        </div>
+
+        <div class="kotak-input">
+          <input
+            type="email"
+            id="daftar-email"
+            placeholder="Alamat Email"
+            required />
+        </div>
+
+        <div class="kotak-input sandi-bagian">
+          <input
+            type="password"
+            id="daftar-password"
+            placeholder="Password"
+            required />
+          <i
+            data-lucide="eye"
+            class="lihat-sandi"
+            onclick="tukarSandi('daftar-password', this)"></i>
+        </div>
+
+        <div class="kotak-input sandi-bagian">
+          <input
+            type="password"
+            id="ulangi-password"
+            placeholder="Ulangi Password"
+            required />
+          <i
+            data-lucide="eye"
+            class="lihat-sandi"
+            onclick="tukarSandi('ulangi-password', this)"></i>
+        </div>
+
+        <button type="submit" class="tombol-daftar">Daftar Sekarang</button>
+
+        <p class="tautan-login">
+          Sudah punya akun? <a href="login.html">Masuk Sekarang</a>
+        </p>
+      </form>
+    </div>
+
+    <script>
+      // Toggle password
+      window.tukarSandi = function (id, icon) {
+        const input = document.getElementById(id);
+        const isPassword = input.type === "password";
+        input.type = isPassword ? "text" : "password";
+        icon.setAttribute("data-lucide", isPassword ? "eye-off" : "eye");
+        lucide.createIcons();
+      };
+
+      // Form submit
+      document
+        .getElementById("form-daftar")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          const nama = document.getElementById("daftar-nama").value.trim();
+          const email = document.getElementById("daftar-email").value.trim();
+          const pass = document.getElementById("daftar-password").value.trim();
+          const ulangi = document
+            .getElementById("ulangi-password")
+            .value.trim();
+
+          if (!nama || !email || !pass || !ulangi) {
+            alert("❌ Semua data harus diisi!");
+            return;
+          }
+
+          if (pass !== ulangi) {
+            alert("❌ Password dan Ulangi Password tidak sama!");
+            return;
+          }
+
+          // Ambil users dari LocalStorage
+          let users = JSON.parse(localStorage.getItem("users") || "[]");
+
+          // Cek email sudah ada
+          if (
+            users.some(
+              (u) => u.identifier.toLowerCase() === email.toLowerCase()
+            )
+          ) {
+            alert("❌ Email sudah terdaftar!");
+            return;
+          }
+
+          // Tambahkan user baru
+          const newUser = {
+            identifier: email,
+            nama: nama,
+            password: pass,
+          };
+          users.push(newUser);
+          localStorage.setItem("users", JSON.stringify(users));
+          localStorage.setItem("currentUser", email); // Set user sekarang
+
+          alert("✅ Akun berhasil dibuat!");
+          window.location.href = "login.html";
+        });
+    </script>
+  </body>
+</html>

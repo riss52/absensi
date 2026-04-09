@@ -1,0 +1,128 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  color: #fff;
+  background: linear-gradient(135deg, #000439 0%, #000a83 100%);
+}
+
+/* Kotak utama */
+.kotak-daftar {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  padding: 40px 30px;
+  width: 360px;
+  text-align: center;
+}
+
+/* Judul */
+.kotak-daftar h2 {
+  color: #00c6ff;
+  margin-bottom: 25px;
+  font-size: 22px;
+  font-weight: 700;
+  text-shadow: 0 0 10px rgba(0, 198, 255, 0.5);
+}
+
+/* Input */
+.kotak-input {
+  position: relative;
+  margin-bottom: 20px;
+}
+
+.kotak-input input {
+  width: 100%;
+  padding: 12px 45px 12px 15px;
+  border: none;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+  font-size: 15px;
+  outline: none;
+  transition: 0.3s;
+}
+
+.kotak-input input::placeholder {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.kotak-input input:focus {
+  background: rgba(255, 255, 255, 0.25);
+  box-shadow: 0 0 10px rgba(0, 198, 255, 0.5);
+}
+
+/* Icon Mata */
+.sandi-bagian .lihat-sandi {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  color: #ccc;
+  transition: 0.3s;
+}
+
+.sandi-bagian .lihat-sandi:hover {
+  color: #fff;
+}
+
+/* Tombol Daftar */
+.tombol-daftar {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(45deg, #00c6ff, #0072ff);
+  color: #fff;
+  font-weight: 600;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+  box-shadow: 0 0 10px rgba(0, 198, 255, 0.5);
+}
+
+.tombol-daftar:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 20px rgba(0, 198, 255, 0.8);
+}
+
+/* Link Login */
+.tautan-login {
+  margin-top: 15px;
+  font-size: 14px;
+  color: #ccc;
+}
+
+.tautan-login a {
+  color: #00c6ff;
+  font-weight: 500;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.tautan-login a:hover {
+  color: #fff;
+  text-shadow: 0 0 10px #00c6ff;
+}
+
+/* Background Video */
+#video-bg {
+  position: fixed;
+  top: 0px;
+  left: 0;
+  min-width: 100%;
+  min-height: 100%;
+  object-fit: cover;
+  z-index: -1;
+}
